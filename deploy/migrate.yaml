@@ -12,7 +12,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: migrate
-          image: ghcr.io/dajimenezriv/learnings:b608e6c80b9aad3dd20d169267bae3e59990d63f
+          image: ghcr.io/dajimenezriv/learnings:1ab64b0471d712389844737755632b3a6febf692
           args: ["migrate"]
           env:
             - name: DATABASE_URL
