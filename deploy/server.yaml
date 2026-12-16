@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: server
-          image: ghcr.io/dajimenezriv/learnings:5b404baecdaadd255f1f26ae3c6e71053a408ca5
+          image: ghcr.io/dajimenezriv/learnings:047c3e04e87f7e1c9c169a27faf8c2703d0fe8f1
           env:
             - name: DATABASE_URL
               valueFrom:
