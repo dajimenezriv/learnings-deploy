@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   selector:
     matchLabels:
@@ -18,7 +20,10 @@ spec:
             - name: POSTGRES_USER
               value: ddd
             - name: POSTGRES_PASSWORD
-              value: ddd
+              valueFrom:
+                secretKeyRef:
+                  name: db
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               value: ddd
           ports:

@@ -16,4 +16,7 @@ spec:
           args: ["migrate"]
           env:
             - name: DATABASE_URL
-              value: postgres://ddd:ddd@postgres:5432/ddd?sslmode=disable
+              valueFrom:
+                secretKeyRef:
+                  name: db
+                  key: DATABASE_URL
