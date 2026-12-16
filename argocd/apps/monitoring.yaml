@@ -13,10 +13,6 @@ spec:
       valuesObject:
         grafana:
           adminPassword: admin
-          service:
-            type: NodePort
-            # Must match the port mapping in infra/kind/kind.yaml.
-            nodePort: 30300
         kubeEtcd: { enabled: false }
         kubeScheduler: { enabled: false }
         kubeControllerManager: { enabled: false }
