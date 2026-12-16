@@ -16,6 +16,8 @@ spec:
           auth_enabled: false
           pattern_ingester:
             enabled: true
+          limits_config:
+            pattern_rate_threshold: 0
           commonConfig:
             replication_factor: 1
           schemaConfig:
