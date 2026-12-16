@@ -13,6 +13,9 @@ spec:
       valuesObject:
         grafana:
           adminPassword: admin
+        prometheus:
+          prometheusSpec:
+            evaluationInterval: 10s
         kubeEtcd: { enabled: false }
         kubeScheduler: { enabled: false }
         kubeControllerManager: { enabled: false }
