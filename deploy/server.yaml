@@ -19,7 +19,10 @@ spec:
           image: ghcr.io/dajimenezriv/learnings:20ecfd743bb241bdd311ee1d078d120904e24f96
           env:
             - name: DATABASE_URL
-              value: postgres://ddd:ddd@postgres:5432/ddd?sslmode=disable
+              valueFrom:
+                secretKeyRef:
+                  name: db
+                  key: DATABASE_URL
           ports:
             - containerPort: 8080
 ---
