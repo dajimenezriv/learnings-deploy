@@ -13,6 +13,10 @@ spec:
       valuesObject:
         grafana:
           adminPassword: admin
+          additionalDataSources:
+            - name: Loki
+              type: loki
+              url: http://loki.loki.svc:3100
         prometheus:
           prometheusSpec:
             evaluationInterval: 10s
