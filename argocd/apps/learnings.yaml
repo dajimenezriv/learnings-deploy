@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/dajimenezriv/learnings-deploy
     targetRevision: main
-    path: deploy
+    path: learnings
   destination:
     server: https://kubernetes.default.svc
     namespace: learnings
