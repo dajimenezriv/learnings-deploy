@@ -36,7 +36,6 @@ services:
     networks: [kind]
 
 volumes:
-  pgdata:
   cache-docker:
   cache-quay:
   cache-ghcr:
