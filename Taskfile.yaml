@@ -1,0 +1,25 @@
+version: "3"
+
+vars:
+  ENV_DIRS: infra/github
+
+tasks:
+  prod:up:
+    cmds:
+      - kind create cluster --name learnings --config infra/kind/kind.yaml
+      - docker compose up -d ministack cache-docker cache-quay cache-ghcr
+      - terraform -chdir=infra/aws init -input=false
+      - terraform -chdir=infra/aws apply -auto-approve
+      - terraform -chdir=infra/argocd init -input=false
+      - terraform -chdir=infra/argocd apply -auto-approve
+  prod:down:
+    cmds:
+      - kind delete cluster --name learnings
+      - docker compose stop
+
+  env:decrypt:
+    cmds:
+      - for: { var: ENV_DIRS }
+        cmd: sops decrypt --input-type dotenv --output-type dotenv --output {{.ITEM}}/.env {{.ITEM}}/.env.enc
+  env:encrypt:
+    cmd: ./scripts/env-encrypt.sh {{.ENV_DIRS}}

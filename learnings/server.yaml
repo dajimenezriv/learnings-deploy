@@ -23,6 +23,9 @@ spec:
                 secretKeyRef:
                   name: db
                   key: DATABASE_URL
+          envFrom:
+            - secretRef:
+                name: auth
           ports:
             - containerPort: 8080
           readinessProbe:
