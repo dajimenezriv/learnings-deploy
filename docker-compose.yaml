@@ -1,16 +1,4 @@
 services:
-  # postgres:
-  #   image: postgres:18
-  #   container_name: ddd-postgres
-  #   environment:
-  #     POSTGRES_USER: ddd
-  #     POSTGRES_PASSWORD: ddd
-  #     POSTGRES_DB: ddd
-  #   ports:
-  #     - "5555:5432"
-  #   volumes:
-  #     - pgdata:/var/lib/postgresql
-
   ministack:
     image: ministackorg/ministack:1.5.44
     ports:
