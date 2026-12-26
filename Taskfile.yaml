@@ -4,19 +4,19 @@ tasks:
   up:
     desc: Create the local environment
     cmds:
-      - kind create cluster --name learnings --config infra/kind/kind.yaml
-      - docker compose up -d ministack cache-docker cache-quay cache-ghcr
-      - terraform -chdir=infra/aws init -input=false
-      - terraform -chdir=infra/aws apply -auto-approve
-      - terraform -chdir=infra/argocd init -input=false
-      - terraform -chdir=infra/argocd apply -auto-approve
+      - kind create cluster --name learnings --config local/kind.yaml
+      - docker compose -f local/docker-compose.yaml up -d ministack cache-docker cache-quay cache-ghcr
+      - terraform -chdir=terraform/aws init -input=false
+      - terraform -chdir=terraform/aws apply -auto-approve
+      - terraform -chdir=terraform/bootstrap init -input=false
+      - terraform -chdir=terraform/bootstrap apply -auto-approve
   down:
     desc: Stop the local environment
     cmds:
       - kind delete cluster --name learnings
-      - docker compose stop
+      - docker compose -f local/docker-compose.yaml stop
 
   secrets:
-    desc: Edit infra/github/secrets.env in $EDITOR (sops re-encrypts it on save)
+    desc: Edit terraform/github/secrets.env in $EDITOR (sops re-encrypts it on save)
     interactive: true
-    cmd: sops edit infra/github/secrets.env
+    cmd: sops edit terraform/github/secrets.env

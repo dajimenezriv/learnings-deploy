@@ -7,7 +7,7 @@ containerdConfigPatches:
 nodes:
   - role: control-plane
     extraMounts:
-      - hostPath: infra/kind/certs.d
+      - hostPath: local/certs.d
         containerPath: /etc/containerd/certs.d
     extraPortMappings:
       - containerPort: 30000

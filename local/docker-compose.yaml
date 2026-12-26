@@ -1,3 +1,5 @@
+name: learnings
+
 services:
   ministack:
     image: ministackorg/ministack:1.5.44

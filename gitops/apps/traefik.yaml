@@ -24,7 +24,7 @@ spec:
             type: NodePort
         ports:
           web:
-            # Must match the port mapping in infra/kind/kind.yaml.
+            # Must match the port mapping in local/kind.yaml.
             nodePort: 30000
   destination:
     server: https://kubernetes.default.svc

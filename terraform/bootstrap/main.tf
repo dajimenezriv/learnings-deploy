@@ -53,7 +53,7 @@ resource "helm_release" "root" {
         source = {
           repoURL        = "https://github.com/dajimenezriv/learnings-deploy"
           targetRevision = "main"
-          path           = "argocd/apps"
+          path           = "gitops/apps"
         }
         destination = {
           server    = "https://kubernetes.default.svc"
