@@ -1,5 +1,5 @@
 locals {
-  # Bump to rotate: the database and the secret get the new password in the same apply.
+  # Bump to rotate. 
   db_password_version = 2
 }
 
@@ -28,7 +28,6 @@ resource "aws_secretsmanager_secret" "db" {
 
 resource "aws_secretsmanager_secret_version" "db" {
   secret_id = aws_secretsmanager_secret.db.id
-  # Same JSON shape as the secrets RDS manages itself.
   secret_string_wo = jsonencode({
     username = aws_db_instance.db.username
     password = ephemeral.random_password.db.result
