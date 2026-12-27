@@ -1,5 +1,5 @@
 locals {
-  # Bump to rotate. 
+  # Bump to rotate.
   db_password_version = 2
 }
 
