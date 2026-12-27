@@ -8,7 +8,8 @@ tasks:
     desc: Create local environment
     cmds:
       - kind create cluster --name learnings --config local/kind.yaml
-      - docker compose -f local/docker-compose.yaml up -d ministack cache-docker cache-quay cache-ghcr
+      # After kind, which creates the docker network they join.
+      - docker compose -f local/docker-compose.yaml up -d
       - terraform -chdir=terraform/aws init -input=false
       - terraform -chdir=terraform/aws apply -auto-approve
       - terraform -chdir=terraform/bootstrap init -input=false
