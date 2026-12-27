@@ -30,8 +30,3 @@ tasks:
   pods:
     desc: Watch pods
     cmd: kubecolor get pods -A -w
-
-  secrets:
-    desc: Edit terraform/github/secrets.env
-    interactive: true
-    cmd: sops edit terraform/github/secrets.env

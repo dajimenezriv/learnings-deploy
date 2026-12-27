@@ -1,6 +1,0 @@
-version: "3"
-
-tasks:
-  default:
-    desc: Run terraform (task -- plan)
-    cmd: sops exec-env secrets.env 'terraform {{.CLI_ARGS}}'

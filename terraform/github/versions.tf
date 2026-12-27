@@ -14,6 +14,7 @@ terraform {
   }
 }
 
+# Uses the token of the gh CLI (gh auth login).
 provider "github" {
-  owner = var.owner
+  owner = "dajimenezriv"
 }
