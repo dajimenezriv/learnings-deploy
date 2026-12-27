@@ -5,7 +5,7 @@ vars:
 
 tasks:
   up:
-    desc: Create the local environment
+    desc: Create local environment
     cmds:
       - kind create cluster --name learnings --config local/kind.yaml
       - docker compose -f local/docker-compose.yaml up -d ministack cache-docker cache-quay cache-ghcr
@@ -14,13 +14,13 @@ tasks:
       - terraform -chdir=terraform/bootstrap init -input=false
       - terraform -chdir=terraform/bootstrap apply -auto-approve
   down:
-    desc: Stop the local environment
+    desc: Stop local environment
     cmds:
       - kind delete cluster --name learnings
       - docker compose -f local/docker-compose.yaml stop
 
   check:
-    desc: Run the CI checks (Terraform fmt/validate, Kubernetes schemas)
+    desc: Run CI checks (Terraform fmt/validate, Kubernetes schemas)
     cmds:
       - terraform fmt -check -recursive terraform
       - for: [aws, bootstrap, github]
@@ -32,6 +32,6 @@ tasks:
     cmd: kubecolor get pods -A -w
 
   secrets:
-    desc: Edit terraform/github/secrets.env in $EDITOR (sops re-encrypts it on save)
+    desc: Edit terraform/github/secrets.env
     interactive: true
     cmd: sops edit terraform/github/secrets.env
