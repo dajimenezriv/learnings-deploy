@@ -2,7 +2,7 @@ name: learnings
 
 services:
   ministack:
-    image: ministackorg/ministack:1.5.44
+    image: ministackorg/ministack:1.6.6
     ports:
       - "127.0.0.1:4566:4566"
     # RDS instances run as real Postgres containers that MiniStack starts next to itself.
