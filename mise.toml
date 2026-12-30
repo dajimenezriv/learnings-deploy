@@ -1,5 +1,5 @@
 [tools]
-"aqua:aws/aws-cli" = "2.43.7"
+"aqua:aws/aws-cli" = "2.44.11"
 "aqua:go-task/task" = "3.54.0"
 "aqua:hashicorp/terraform" = "1.17.3"
 "aqua:kubernetes-sigs/kind" = "0.33.0"
